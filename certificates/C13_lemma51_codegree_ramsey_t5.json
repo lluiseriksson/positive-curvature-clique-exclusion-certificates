@@ -1,0 +1,12 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C13_lemma51_codegree_ramsey_t5",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 5 Lemma 5.1 Codegree Ramsey (t=5, E=10)",
+  "mode": "codegree_ramsey_and_bonnet_myers",
+  "payload": {
+    "submode": "lemma51_codegree_double_counting",
+    "clique_t": 5,
+    "inv_eps_E": 10,
+    "degree_D": 4000
+  }
+}

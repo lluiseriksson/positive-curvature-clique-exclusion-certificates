@@ -1,0 +1,15 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C11_prop42_minor_free_t5_c3",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 4 Prop. 4.2 (t=5, c=3, D>=675)",
+  "mode": "hall_matching_and_minor_refinement",
+  "payload": {
+    "submode": "prop42_minor_free_algebra",
+    "clique_t": 5,
+    "edge_density_c": [
+      3,
+      1
+    ],
+    "degree_D": 700
+  }
+}

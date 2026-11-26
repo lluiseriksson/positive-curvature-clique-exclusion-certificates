@@ -1,0 +1,173 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C10_lemma41_hall_matching_t6_cube",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 4 Lemma 4.1 Hall Matching onto Q_3 (t=6, |U|=8, |W|=12)",
+  "mode": "hall_matching_and_minor_refinement",
+  "payload": {
+    "submode": "hall_matching_lifted_graph",
+    "clique_t": 6,
+    "U_size": 8,
+    "edge_density_c": [
+      4,
+      1
+    ],
+    "W_records": [
+      {
+        "w_id": 20,
+        "T_y": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "matched_pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "w_id": 21,
+        "T_y": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "matched_pair": [
+          1,
+          2
+        ]
+      },
+      {
+        "w_id": 22,
+        "T_y": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "matched_pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "w_id": 23,
+        "T_y": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "matched_pair": [
+          3,
+          0
+        ]
+      },
+      {
+        "w_id": 24,
+        "T_y": [
+          4,
+          5,
+          0,
+          1
+        ],
+        "matched_pair": [
+          4,
+          5
+        ]
+      },
+      {
+        "w_id": 25,
+        "T_y": [
+          5,
+          6,
+          0,
+          1
+        ],
+        "matched_pair": [
+          5,
+          6
+        ]
+      },
+      {
+        "w_id": 26,
+        "T_y": [
+          6,
+          7,
+          0,
+          1
+        ],
+        "matched_pair": [
+          6,
+          7
+        ]
+      },
+      {
+        "w_id": 27,
+        "T_y": [
+          7,
+          4,
+          0,
+          1
+        ],
+        "matched_pair": [
+          7,
+          4
+        ]
+      },
+      {
+        "w_id": 28,
+        "T_y": [
+          0,
+          4,
+          1,
+          2
+        ],
+        "matched_pair": [
+          0,
+          4
+        ]
+      },
+      {
+        "w_id": 29,
+        "T_y": [
+          1,
+          5,
+          0,
+          2
+        ],
+        "matched_pair": [
+          1,
+          5
+        ]
+      },
+      {
+        "w_id": 30,
+        "T_y": [
+          2,
+          6,
+          0,
+          1
+        ],
+        "matched_pair": [
+          2,
+          6
+        ]
+      },
+      {
+        "w_id": 31,
+        "T_y": [
+          3,
+          7,
+          0,
+          1
+        ],
+        "matched_pair": [
+          3,
+          7
+        ]
+      }
+    ]
+  }
+}

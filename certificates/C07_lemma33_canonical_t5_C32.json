@@ -1,0 +1,13 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C07_lemma33_canonical_t5_C32",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 3 Lemmas 3.1-3.3 at t=5, C=32",
+  "mode": "neighborhood_coloring_and_lemma33",
+  "payload": {
+    "submode": "lemma31_32_33_parameters",
+    "clique_t": 5,
+    "const_C": 32,
+    "B_size": 1000,
+    "degree_D": 8000
+  }
+}

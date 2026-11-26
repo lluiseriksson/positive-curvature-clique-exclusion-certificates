@@ -1,0 +1,11 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C04_prop63_sharp_join_t7_n20",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 6 Prop. 6.3 K_6 join E_14 (t=7, n=20)",
+  "mode": "lly_curvature_and_sharp_joins",
+  "payload": {
+    "submode": "sharp_join_graphs_prop63",
+    "clique_t": 7,
+    "num_vertices_n": 20
+  }
+}

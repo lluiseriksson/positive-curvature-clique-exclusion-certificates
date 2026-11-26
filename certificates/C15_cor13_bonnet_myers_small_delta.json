@@ -1,0 +1,18 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C15_cor13_bonnet_myers_small_delta",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 7 Cor. 1.3 Bonnet-Myers Moore Check (Delta=3..10)",
+  "mode": "codegree_ramsey_and_bonnet_myers",
+  "payload": {
+    "submode": "bonnet_myers_volume_and_table1",
+    "clique_t": 5,
+    "delta_values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  }
+}

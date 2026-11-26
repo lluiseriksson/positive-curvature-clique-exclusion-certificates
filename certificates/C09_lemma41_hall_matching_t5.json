@@ -1,0 +1,125 @@
+{
+  "schema_version": "POS-CURV-CLIQUE-CERT-1.0",
+  "certificate_id": "C09_lemma41_hall_matching_t5",
+  "paper_reference": "Lu (arXiv:2611.33694v1), Sec. 4 Lemma 4.1 Hall Matching (t=5, |U|=6, |W|=9)",
+  "mode": "hall_matching_and_minor_refinement",
+  "payload": {
+    "submode": "hall_matching_lifted_graph",
+    "clique_t": 5,
+    "U_size": 6,
+    "edge_density_c": [
+      3,
+      1
+    ],
+    "W_records": [
+      {
+        "w_id": 10,
+        "T_y": [
+          0,
+          3,
+          1
+        ],
+        "matched_pair": [
+          0,
+          3
+        ]
+      },
+      {
+        "w_id": 11,
+        "T_y": [
+          0,
+          4,
+          1
+        ],
+        "matched_pair": [
+          0,
+          4
+        ]
+      },
+      {
+        "w_id": 12,
+        "T_y": [
+          0,
+          5,
+          1
+        ],
+        "matched_pair": [
+          0,
+          5
+        ]
+      },
+      {
+        "w_id": 13,
+        "T_y": [
+          1,
+          3,
+          2
+        ],
+        "matched_pair": [
+          1,
+          3
+        ]
+      },
+      {
+        "w_id": 14,
+        "T_y": [
+          1,
+          4,
+          2
+        ],
+        "matched_pair": [
+          1,
+          4
+        ]
+      },
+      {
+        "w_id": 15,
+        "T_y": [
+          1,
+          5,
+          2
+        ],
+        "matched_pair": [
+          1,
+          5
+        ]
+      },
+      {
+        "w_id": 16,
+        "T_y": [
+          2,
+          3,
+          0
+        ],
+        "matched_pair": [
+          2,
+          3
+        ]
+      },
+      {
+        "w_id": 17,
+        "T_y": [
+          2,
+          4,
+          0
+        ],
+        "matched_pair": [
+          2,
+          4
+        ]
+      },
+      {
+        "w_id": 18,
+        "T_y": [
+          2,
+          5,
+          0
+        ],
+        "matched_pair": [
+          2,
+          5
+        ]
+      }
+    ]
+  }
+}

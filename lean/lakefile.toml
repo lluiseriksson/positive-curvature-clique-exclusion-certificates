@@ -1,0 +1,7 @@
+name = "pos_curv_clique_cert"
+version = "0.1.0"
+defaultTargets = ["PosCurvCliqueCert"]
+
+[[lean_lib]]
+name = "PosCurvCliqueCert"
+moreLeanArgs = ["-j", "1"]

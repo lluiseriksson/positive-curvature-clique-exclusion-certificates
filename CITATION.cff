@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Exact Primal-Dual Curvature and Constructive Lean 4 Certificates for Topological Clique Exclusion in Positively Curved Graphs"
+message: "If you use these verification artifacts, please cite this companion repository and the primary preprint arXiv:2611.33694v1."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+repository-code: "https://github.com/lluiseriksson/positive-curvature-clique-exclusion-certificates"
+license: MIT
+version: 1.0.0
+date-released: 2026-11-26

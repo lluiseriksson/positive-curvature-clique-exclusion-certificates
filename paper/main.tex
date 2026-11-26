@@ -1,0 +1,143 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.56in,top=0.60in,bottom=0.60in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\raggedbottom
+\setlength{\columnsep}{0.20in}
+\setlength{\parskip}{1.5pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{\vspace{-1.2em}\textbf{Exact Primal--Dual Curvature and Constructive Lean~4 Certificates for Topological Clique Exclusion in Positively Curved Graphs}\vspace{-0.4em}}
+\author{Lluis Eriksson\\
+\small Independent Researcher (\nolinkurl{https://github.com/lluiseriksson})\\
+\small Companion Preprint to Linyuan Lu (\texttt{arXiv:2611.33694v1}) --- Unrefereed Formal-Verification Artifact\vspace{-0.6em}}
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Linyuan Lu (\texttt{arXiv:2611.33694v1}, Nov.~2026) resolves Problem~4.1 of Song (2026) for locally finite graphs with positive Lin--Lu--Yau (LLY) Ricci curvature on every edge and minimum degree $\delta(G) \ge t-1$ ($t\ge 5$): excluding a topological clique $TK_t$ forces $\Delta(G) \le C t^7$; excluding a $K_t$ minor forces $\Delta(G) \le C t^3 (\log t)^{3/2}$ and $|V(G)| \le C t^{19}(\log t)^9$ (improving Song's $O(t^5(\log t)^{3/2})$ and $O(t^{31}(\log t)^9)$ via Hall matching); and excluding local subdivisions $TK_t^{(\le 2)}$ (or the full 1-subdivision $K_t^{(2)}$ under $\delta(G)\ge t$) forces $\Delta(G) \le \exp(C t \log t)$, with sharp join constructions $K_{t-1}\vee\overline{K}_{n-t+1}$. We provide an independent companion certification suite (\texttt{POS-CURV-CLIQUE-CERT-1.0}) consisting of: (i)~18 constructive theorems in Lean~4.35.0 (zero \texttt{sorry}, zero custom axioms, zero \texttt{Classical.choice}); (ii)~a zero-floating-point Python verifier certifying exact LLY curvatures via primal--dual Kantorovich strong duality alongside all four proof pillars (eight submodes); and (iii)~16 canonical JSON certificates (\texttt{C01}--\texttt{C16}) and 36 unit/forgery tests.
+\end{abstract}
+
+\section{Introduction and Scope}
+Discrete Bonnet--Myers theory shows that every connected graph of positive Lin--Lu--Yau (LLY) Ricci curvature~\cite{LinLuYau2011} and bounded maximum degree is finite. Building on sharp degree bounds for positively curved planar graphs ($\Delta\le 17$~\cite{LuWang2026Planar}) and polynomial bounds for $K_t$-minor-free graphs~\cite{Song2026MinorCurv}, Linyuan Lu~\cite{Lu2026PosCurvClique} answers Song's Problem~4.1 affirmatively by unifying curvature-driven neighborhood expansion (Lemmas~3.1--3.3), clique-supported rainbow coloring (Lemma~2.3), Hall-matching edge lifting (Lemma~4.1, Proposition~4.2) coupled with classical density theorems~\cite{BollobasThomason1998,KomlosSzemeredi1996,Kostochka1984,Thomason1984}, and codegree-Ramsey double counting (Lemma~5.1).
+
+\paragraph{Scope and attribution.}
+This paper is an \emph{unrefereed companion verification preprint} to~\cite{Lu2026PosCurvClique}. All mathematical theorems, constructions, and asymptotic bounds belong solely to Linyuan Lu~\cite{Lu2026PosCurvClique}. Our contribution is an independent, deterministic, zero-floating-point audit layer checking the finite primal--dual curvature certificates, universal algebraic inequalities, Hall-matching witnesses, and quantitative parameter regimes in Lean~4.35.0 and Python. External density theorems~\cite{BollobasThomason1998,KomlosSzemeredi1996,Kostochka1984,Thomason1984} and Song's global order estimate $|V(G)|\le 2t\Delta^6$~\cite{Song2026MinorCurv} are treated as explicit hypotheses whose downstream algebraic consequences we certify.
+
+\section{Constructive Lean~4 Formalization}
+We formalize 18 core inequalities and combinatorial arguments of~\cite{Lu2026PosCurvClique} in \nolinkurl{lean/PosCurvCliqueCert.lean} under Lean~4.35.0 without Mathlib. Audited via \texttt{\#print axioms}, every theorem depends at most on \texttt{[propext, Quot.sound]} (zero \texttt{sorry}, zero custom axioms, zero \texttt{Classical.choice}, zero compiler warnings). Table~\ref{tab:lean} summarizes the 18 theorems.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\caption{Constructive Lean~4.35.0 theorems in \texttt{PosCurvCliqueCert.lean} (18/18 built, 0~\texttt{sorry}, 0~\texttt{Classical.choice}).}
+\label{tab:lean}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\# & Lean Theorem Group & Paper Pillar~\cite{Lu2026PosCurvClique} \\
+\midrule
+1--2 & \texttt{prop63\_sharp\_*}, \texttt{prop63\_join\_*} & Sec.~6 Prop.~6.3 sharpness \\
+3 & \texttt{lemma23\_rainbow\_union\_bound} & Sec.~2 Lem.~2.3 Eq.~(1) \\
+4--6 & \texttt{lemma31\_*}, \texttt{lemma32\_*}, \texttt{lemma33\_*} & Sec.~3 Lem.~3.1--3.3 ($<1$) \\
+7--8 & \texttt{lemma41\_hall\_*}, \texttt{lemma41\_forb*} & Sec.~4 Lem.~4.1 Hall match \\
+9--11 & \texttt{prop42\_U\_*}, \texttt{prop42\_hall\_*}, \texttt{prop42\_fin*} & Sec.~4 Prop.~4.2 $O(c^3)$ \\
+12--13 & \texttt{thm11c\_order\_*}, \texttt{thm11a\_top*} & Thm.~1.1(a),(c) exponents \\
+14--15 & \texttt{lemma51\_double\_*}, \texttt{lemma51\_greedy\_*} & Sec.~5 Lem.~5.1 Ramsey \\
+16--18 & \texttt{sec1\_girth7\_*}, \texttt{lemma61\_*}, \texttt{cor13\_*} & Girth~7, $Z_2$, Bonnet--Myers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three constructive proofs stand out. First, Theorem~6 proves Lemma~3.3's strict union-bound budget $16t^3(\tfrac{1}{Ct^3}+\tfrac{1}{D})<1$ for all $t\ge 1, C\ge 32, D > 32t^3$ by doubling both sides to $32D + 32Ct^3 < 32D + CD \le 2CD$. Second, Theorems~9--11 formalize the core algebra of Proposition~4.2: for every $c \ge 3$ and $D \ge 25c^3$, Theorem~9 proves $(D - 5c^2)U \le 5c((c-1)D + c) \implies U \le 5c^2 - 4c$ without rational division, Theorem~10 verifies $\binom{t-2}{2} + 2t \le 5c^2$ (enabling Lemma~4.1), and Theorem~11 closes $D \le 2(1+c)(5c^2 - 4c) + 8tc + 6t = O(c^3)$. Third, Theorem~15 proves Lemma~5.1's greedy $K_t^{(2)}$ embedding threshold $2(t-1) + \binom{t-1}{2} - 1 < \binom{t+1}{2} = Q$ for all $t\ge 3$.
+
+\section{Zero-Float Verifier Architecture}
+Our verifier \nolinkurl{src/pos_curv_clique_verifier.py} is AST-audited for zero \texttt{float} literals, zero \texttt{float()} calls, zero true division (\texttt{/}, \texttt{/=}), and zero \texttt{math}/\texttt{numpy} imports. Rationals are parsed as lowest-terms pairs $[a,b]$ with pre-read \texttt{is\_file()}/\texttt{st\_size} $\le 10^6$-byte guards, duplicate-key rejection, non-finite constant rejection, and recursion trapping. Four modes mirror~\cite{Lu2026PosCurvClique}:
+
+\begin{enumerate}\itemsep 1.5pt
+\item \textbf{Mode~1 (\nolinkurl{lly_curvature_and_sharp_joins}):} Submode~1a certifies exact Lin--Lu--Yau curvature $\kappa(x,y) > 0$ on every edge of a connected graph $G$ via \emph{primal--dual strong duality} at $\alpha=\tfrac{1}{2}$ (where $m_x^{1/2}$ lies in the linear regime of $W_1$, so $\kappa(x,y) = 2(1 - W_1(m_x^{1/2}, m_y^{1/2}))$): an explicit transport coupling $\pi$ gives an exact lower bound matching an explicit 1-Lipschitz dual potential $f$ ($f(y)-f(x)=1$, $\kappa \le \Delta f(x)-\Delta f(y)$), and exhaustively verifies Lemma~2.2 (Lu--Wang test-set inequality) across all nonempty subsets $S\subseteq N(y)\setminus\{x\}$. Submode~1b verifies Proposition~6.3 on $K_{t-1}\vee\overline{K}_{n-t+1}$, constructing exact primal--dual certificates for $\kappa_{SS}=\tfrac{n}{n-1}$ and $\kappa_{SI}=\tfrac{t}{n-1}$ and checking the $K_t^{(2)}$-freeness split across all $b_I \in \{1,\dots,t\}$.
+\item \textbf{Mode~2 (\nolinkurl{neighborhood_coloring_and_lemma33}):} Submode~2a checks Lemma~2.3 Eq.~(1) defect sum $<1$ and verifies an explicit clique-supported edge-colored graph $F$ together with a rainbow $K_t$ witness (distinct vertex and edge colors). Submode~2b checks Lemmas~3.1--3.3 ($d(y)$ lower bound, exact Eq.~(1) defect $< 16t^3(\varepsilon+1/D)\le 1$) and Lemma~6.1 ($Z_2$ expansion).
+\item \textbf{Mode~3 (\nolinkurl{hall_matching_and_minor_refinement}):} Submode~3a verifies an explicit Lemma~4.1 Hall injection $\phi: W \hookrightarrow \binom{U}{2}$ ($u_y v_y \in \binom{T_y}{2}$, distinct matched pairs, $e(H)=|W|\le c|U|$). Submode~3b checks every exact rational inequality of Proposition~4.2 ($|U|\le 5c^2-4c$, $\varepsilon D\ge 5c^2\ge \binom{t-2}{2}+2t$, $|Z|$ bound, closed-form cubic $D_{\max}$, and Song's $2t\Delta^6$).
+\item \textbf{Mode~4 (\nolinkurl{codegree_ramsey_and_bonnet_myers}):} Submode~4a checks Lemma~5.1's double-counting contradiction $\tfrac{1}{2}(\tfrac{s^2}{D}-s)\ge \tfrac{1}{4}h^2\varepsilon^2 D > \tfrac{1}{2}Qh^2 > (Q-1)\binom{h}{2}$ and exact binomial Ramsey bounds on $|U|$ and $|W|$. Submode~4b checks Corollary~1.3's Bonnet--Myers diameter $2\Delta(\Delta-1)$ and exact integer Moore volume inequality $\le \Delta^{2\Delta(\Delta-1)}$ for $\Delta\le 10$.
+\end{enumerate}
+
+\section{Canonical Certificates and Worked Witnesses}
+All 16 canonical certificates (\texttt{C01}--\texttt{C16}) verify deterministically via \texttt{python -m src.pos\_curv\_clique\_verifier certificates}, and all 36 unit/forgery/AST tests in \nolinkurl{tests/test_verifier.py} pass in $0.19\,\mathrm{s}$. Table~\ref{tab:certs} summarizes the live outputs.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\caption{Summary of all 16 verified \texttt{POS-CURV-CLIQUE-CERT-1.0} canonical certificates (\texttt{C01}--\texttt{C16}), with exact outputs from \texttt{verify\_file}.}
+\label{tab:certs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ID & Mode / Submode & Input Instance & Exact Certified Metrics \\
+\midrule
+\texttt{C01} & M1a LLY/Lu--Wang & Octahedron $K_{2,2,2}$ ($n=6, m=12$) & Exact strong duality $\min\kappa = 1$; $168/168$ Lemma~2.2 subsets \\
+\texttt{C02} & M1a LLY/Lu--Wang & Complete $K_6$ ($n=6, m=15$) & Exact strong duality $\min\kappa = \tfrac{6}{5}$; $450/450$ Lemma~2.2 subsets \\
+\texttt{C03} & M1b Prop.~6.3 Join & $K_4 \vee \overline{K}_8$ ($t=5, n=12$) & $\delta=4, \Delta=11$, $\kappa_{SS}=\tfrac{12}{11}$, $\kappa_{SI}=\tfrac{5}{11}$, $K_5^{(2)}$-free \\
+\texttt{C04} & M1b Prop.~6.3 Join & $K_6 \vee \overline{K}_{14}$ ($t=7, n=20$) & $\delta=6, \Delta=19$, $\kappa_{SS}=\tfrac{20}{19}$, $\kappa_{SI}=\tfrac{7}{19}$, $K_7^{(2)}$-free \\
+\texttt{C05} & M2a Rainbow $K_t$ & $t=5, n=500, \rho=\sigma=\tfrac{1}{100}$ & Eq.~(1) defect $\tfrac{3}{5}<1$; $F=K_8$, $\max|Q_c|=3$, rainbow $K_5$ ($15$ colors) \\
+\texttt{C06} & M2a Rainbow $K_t$ & $t=6, n=1000, \rho=\sigma=\tfrac{1}{200}$ & Eq.~(1) defect $\tfrac{27}{50}<1$; $F=K_{10}$, $\max|Q_c|=4$, rainbow $K_6$ ($21$ colors) \\
+\texttt{C07} & M2b Lem.~3.1--3.3 & $t=5, C=32, B=1000, D=8000$ & $d(y)>\tfrac{4000}{3}$; defect $\tfrac{199}{1400} < \tfrac{3}{4} \le 1$ \\
+\texttt{C08} & M2b Lem.~3.1--3.3 & $t=8, C=48, B=5000, D=40000$ & $d(y)>\tfrac{7680000}{1009}$; defect $\tfrac{118151}{960000} < \tfrac{1009}{1875} \le 1$ \\
+\texttt{C09} & M3a Hall Match & $t=5, |U|=6, |W|=9, c=3$ & Injective Hall lift onto $K_{3,3}$ ($e(H)=9\le 18$) \\
+\texttt{C10} & M3a Hall Match & $t=6, |U|=8, |W|=12, c=4$ & Injective Hall lift onto $Q_3$ ($e(H)=12\le 32$) \\
+\texttt{C11} & M3b Prop.~4.2 & $t=5, c=3, D=700\ge 675$ & $|U|\le 33$, closed $D\le 414$, Song order $17$ digits \\
+\texttt{C12} & M3b Prop.~4.2 & $t=10, c=12, D=45000\ge 43200$ & $|U|\le 672$, closed $D\le 18{,}492$, Song order $27$ digits \\
+\texttt{C13} & M4a Lem.~5.1 & $t=5, E=10, D=4000$ & $Q=15, h=20$; $|U|$ UB $4$ digits, $|W|$ UB $8$ digits \\
+\texttt{C14} & M4a Lem.~5.1 & $t=7, E=20, D=25000$ & $Q=28, h=40$; $|U|$ UB $7$ digits, $|W|$ UB $14$ digits \\
+\texttt{C15} & M4b Cor.~1.3 & $t=5, \Delta\in\{3,4,5,6,8,10\}$ & Exact Moore $\le \Delta^{2\Delta(\Delta-1)}$; $\mathrm{diam}\in[12, 180]$ \\
+\texttt{C16} & M4b Cor.~1.3 & $t=8, \Delta\in\{9,17,50,100,200\}$ & Outerplanar $\mathrm{diam}\le 144$, planar $\le 544$, max $79{,}600$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig1_sharp_joins_and_lemma33.png}
+\caption{\textbf{Sharp Join Curvatures and Lemma~3.3 Defect Chain.} (a)~Exact primal--dual LLY curvatures $\kappa_{SS}=n/(n-1)$ and $\kappa_{SI}=t/(n-1)$ on $K_{t-1}\vee\overline{K}_{n-t+1}$ (\texttt{C03}, \texttt{C04}). (b)~Exact Eq.~(1) defect strictly below Lu's $16t^3(\varepsilon+1/D) < 1$ (\texttt{C07}, \texttt{C08}).}
+\label{fig:fig1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_prop42_refinement_comparison.png}
+\caption{\textbf{Minor-Free Refinement (Section~4).} (a)~Asymptotic degree-exponent improvement from $TK_t$-free $t^7$ and Song's $t^5(\log t)^{3/2}$ down to Lu's $t^3(\log t)^{3/2}$. (b)~Exact Proposition~4.2 cubic degree closure $D_{\max}=O(c^3)$ with live certified \texttt{C11} ($c=3, D\le 414$) and \texttt{C12} ($c=12, D\le 18{,}492$).}
+\label{fig:fig2}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_ramsey_and_bonnet_myers.png}
+\caption{\textbf{Codegree Ramsey and Bonnet--Myers Bounds.} (a)~Exact decimal-digit lengths of Lemma~5.1 Ramsey bounds on $|U|$ and $|W|$ (\texttt{C13}, \texttt{C14}). (b)~Corollary~1.3 diameter upper bound $2\Delta(\Delta-1)$ highlighting outerplanar ($\Delta\le 9$) and planar ($\Delta\le 17$) benchmarks (\texttt{C15}, \texttt{C16}).}
+\label{fig:fig3}
+\end{figure*}
+
+\paragraph{Worked Witness~1 (Primal--Dual Strong Duality on Octahedron and $K_4\vee\overline{K}_8$, \texttt{C01} \& \texttt{C03}).}
+On the octahedron $K_{2,2,2}$ (\texttt{C01}, 4-regular), for any edge $xy$ with antipodes $x', y'$ and common neighbors $c_1,c_2$, transporting mass $\tfrac{3}{8}$ from $x$ to $y$ and $\tfrac{1}{8}$ from $y'$ to $x'$ (both at graph distance $1$) yields $W_1(m_x^{1/2}, m_y^{1/2}) \le \tfrac{1}{2} \implies \kappa(x,y) \ge 1$, while the 1-Lipschitz potential $f(x)=f(y')=0, f(c_1)=f(c_2)=\tfrac{1}{2}, f(y)=f(x')=1$ yields $\Delta f(x)-\Delta f(y) = \tfrac{1}{2}-(-\tfrac{1}{2}) = 1$, certifying $\kappa(x,y)=1$ identically alongside all 168 Lu--Wang subsets. On $K_4\vee\overline{K}_8$ (\texttt{C03}, $t=5, n=12$), for cross edge $(0,4)$ ($0\in S, 4\in I$), transporting $\tfrac{10}{22}$ from $0$ to $4$ and $\tfrac{1}{88}$ from each $z\in I\setminus\{4\}$ to each $s\in S$ (all distance~$1$) matches the 1-Lipschitz potential $f|_S=0, f(4)=1, f|_{I\setminus\{4\}}=-1$, certifying $\kappa_{SI}=\tfrac{5}{11}$ and $\kappa_{SS}=\tfrac{12}{11}$ (Fig.~\ref{fig:fig1}a).
+
+\paragraph{Worked Witness~2 (Lemma~3.3 Defect Chain and Proposition~4.2 Cubic Closure, \texttt{C07} \& \texttt{C11}).}
+At $t=5, C=32, B=1000, D=8000$ (\texttt{C07}, $\varepsilon = 1/4000$), Lemma~3.1 gives $d(y) > \tfrac{4000}{3}$, and the exact Eq.~(1) defect sum on $n_Z = 7000$ equals $\tfrac{199}{1400}\approx 0.1421$, sitting well below Lu's envelope $16\cdot 125(\tfrac{1}{4000}+\tfrac{1}{8000}) = \tfrac{3}{4} < 1$ (Fig.~\ref{fig:fig1}b). In Proposition~4.2 at $t=5, c=3, D=700 \ge 25\cdot 27 = 675$ (\texttt{C11}), Mode~3b certifies $|U| \le 5\cdot 9 - 12 = 33$, $\varepsilon D = \tfrac{700}{15} \ge 45 \ge 13 = \binom{3}{2}+10$, and the exact closed-form cubic bound $D \le 2(4\cdot 33 + 60 + 15) = 414$ (Fig.~\ref{fig:fig2}b).
+
+\paragraph{Worked Witness~3 (Codegree-Ramsey Double Counting and Bonnet--Myers, \texttt{C13} \& \texttt{C16}).}
+At $t=5, \varepsilon = \tfrac{1}{10}, D=4000$ (\texttt{C13}), $Q=\binom{6}{2}=15$ and $\varepsilon^2 D = 40 > 30 = 2Q$. At $h = 20$, Mode~4a verifies $\tfrac{1}{2}(\tfrac{s^2}{D}-s) = 4000 \ge 4000 > 3000 > 14\cdot 190 = 2660$, forcing $\omega(J_0^c) < 20$ and $|U| < \binom{22}{3} = 1{,}540$ (4 digits; $|W|$ bound $16{,}590{,}420$, 8 digits; Fig.~\ref{fig:fig3}a). Mode~4b (\texttt{C16}) certifies $\mathrm{diam}(G)\le 144$ ($\Delta=9$) and $\mathrm{diam}(G)\le 544$ ($\Delta=17$, Fig.~\ref{fig:fig3}b).
+
+\section{Reproducibility and Availability}
+All Lean~4 proofs, Python primal--dual verifiers, certificates, figure scripts, and SHA-256 manifest (\texttt{MANIFEST.sha256}) are archived at \nolinkurl{https://github.com/lluiseriksson/positive-curvature-clique-exclusion-certificates} under MIT (code/Lean/data) and CC-BY-4.0 (manuscript/figures) licenses. Reproduction requires three commands: \texttt{cd lean \&\& lake build}, \texttt{python -m src.pos\_curv\_clique\_verifier certificates}, and \texttt{pytest -q}.
+
+\paragraph{AI Assistance Disclosure.}
+Google Antigravity assisted with Lean~4 proof engineering, zero-float Python verifier implementation, test/figure automation, and LaTeX drafting. The author verified every mathematical derivation, Lean axiom audit, certificate check, and visual figure inspection, and takes full responsibility for all contents.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
